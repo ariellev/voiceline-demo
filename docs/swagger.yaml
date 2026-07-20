@@ -1,0 +1,69 @@
+basePath: /
+definitions:
+  main.ExtractedMeetingNotes:
+    properties:
+      action_items:
+        items:
+          type: string
+        type: array
+      client_name:
+        type: string
+      deal_size:
+        type: string
+      summary:
+        type: string
+    type: object
+  main.VoiceNoteResponse:
+    properties:
+      audio_briefing_bytes:
+        type: integer
+      data:
+        $ref: '#/definitions/main.ExtractedMeetingNotes'
+      raw_transcript:
+        type: string
+      status:
+        type: string
+    type: object
+host: localhost:9090
+info:
+  contact: {}
+  description: Voice note ingestion pipeline — transcribe with Deepgram, extract structured
+    notes via DeepSeek, push to webhook, and synthesize a briefing audio with Deepgram
+    TTS.
+  title: Voiceline Demo API
+  version: "1.0"
+paths:
+  /api/v1/voice-note:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Accept an audio file, transcribe with Deepgram, extract structured
+        notes via DeepSeek, push to webhook, and synthesize a briefing audio with
+        Deepgram TTS.
+      parameters:
+      - description: Audio file to transcribe
+        in: formData
+        name: audio
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.VoiceNoteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Ingest a voice note
+swagger: "2.0"

@@ -1,0 +1,99 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Voice note ingestion pipeline — transcribe with Deepgram, extract structured notes via DeepSeek, push to webhook, and synthesize a briefing audio with Deepgram TTS.",
+        "title": "Voiceline Demo API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:9090",
+    "basePath": "/",
+    "paths": {
+        "/api/v1/voice-note": {
+            "post": {
+                "description": "Accept an audio file, transcribe with Deepgram, extract structured notes via DeepSeek, push to webhook, and synthesize a briefing audio with Deepgram TTS.",
+                "consumes": [
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "summary": "Ingest a voice note",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "Audio file to transcribe",
+                        "name": "audio",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.VoiceNoteResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "main.ExtractedMeetingNotes": {
+            "type": "object",
+            "properties": {
+                "action_items": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "client_name": {
+                    "type": "string"
+                },
+                "deal_size": {
+                    "type": "string"
+                },
+                "summary": {
+                    "type": "string"
+                }
+            }
+        },
+        "main.VoiceNoteResponse": {
+            "type": "object",
+            "properties": {
+                "audio_briefing_bytes": {
+                    "type": "integer"
+                },
+                "data": {
+                    "$ref": "#/definitions/main.ExtractedMeetingNotes"
+                },
+                "raw_transcript": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

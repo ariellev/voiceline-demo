@@ -1,0 +1,5 @@
+/main
+.env
+tmp/
+.history/
+/voiceline-demo
