@@ -63,10 +63,10 @@ func pushWebhook(ctx context.Context, url string, notes deepseek.MeetingNotes) {
 			return
 		}
 
-		ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		durCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(payload))
+		req, err := http.NewRequestWithContext(durCtx, http.MethodPost, url, bytes.NewReader(payload))
 		if err != nil {
 			slog.Error("webhook request", "error", err)
 			return
