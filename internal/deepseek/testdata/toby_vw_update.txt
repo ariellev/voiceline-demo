@@ -1,0 +1,13 @@
+[sighs deeply] [panicked] [rushed] Thomas, wir haben ein riesiges Problem! Ich stehe gerade vor dem VW-Gebäude in Wolfsburg... und der Zwei-Millionen-Deal fliegt uns um die Ohren!
+
+[anxious] [speaking fast] Ich komme direkt aus dem Abschlussgespräch mit der Geschäftsführung. Sie ziehen die Reißleine! Der Grund ist eine neue EU-Regulierung zur Datensouveränität... das Compliance-Team bei VW legt quer! [frantic] Sie befürchten, dass unsere Cloud-Architektur den Richtlinien nicht entspricht. Sie drohen das Projekt einzufrieren oder – noch schlimmer – sofort zur Konkurrenz zu gehen!
+
+[frustrated] [rapidly] Verdammt, wir waren doch schon bei den Vertragsdetails!
+
+[gasping for air] [rushed] Aber hör zu, der Deal ist noch nicht tot. Ich konnte sie überreden, uns genau vierundzwanzig Stunden zu geben.
+
+[determined] [speaking fast] Wir müssen jetzt sofort handeln: Ich brauche bis heute Nachmittag unsere Head of Compliance und den Lead Architect in einem Call! Wir müssen VW garantieren, dass wir eine Private-Cloud-Option innerhalb von dreißig Tagen liefern können.
+
+[whispering] [rushed] Wenn wir jetzt nicht Vollgas geben, verlieren wir die zwei Millionen an den Wettbewerb!
+
+[serious] Ruf mich bitte sofort zurück! Ich fahre jetzt auf den nächsten Rastplatz und schalte mich ein.

@@ -38,7 +38,7 @@ GOROOT="" go run github.com/air-verse/air
 Or without hot reload:
 
 ```bash
-GOROOT="" go run .
+GOROOT="" go run ./cmd/voiceline-demo
 ```
 
 The server starts on `http://localhost:9090`.
@@ -66,11 +66,16 @@ swag init
 ### Manual testing with curl
 
 ```bash
+# German sales update (Siemens)
 curl -X POST http://localhost:9090/api/v1/voice-note \
-  -F "audio=@testdata/fox_siemens_update.mp3"
+  -F "audio=@internal/note/testdata/fox_siemens_update.mp3"
+
+# Urgent deal escalation (VW, 2M€ at risk)
+curl -X POST http://localhost:9090/api/v1/voice-note \
+  -F "audio=@internal/note/testdata/toby_vw_update.mp3"
 ```
 
-Response:
+Example response (Siemens):
 
 ```json
 {
@@ -85,8 +90,27 @@ Response:
       "Am nächsten Montag beim Einkäufer von Siemens melden, um weiteres Vorgehen abzustimmen",
       "Detaillierten Bericht im CRM erstellen"
     ]
-  },
+  }
 }
+```
+
+Example response (VW):
+
+```json
+{
+  "status": "success",
+  "raw_transcript": "Thomas, wir haben ein riesiges Problem. Ich stehe gerade vor dem VW Gebäude in Wolfsburg und der 2.000.000 Deal fliegt uns um die Ohren. ...",
+  "data": {
+    "client_name": "Volkswagen (VW)",
+    "deal_size": "2,000,000",
+    "summary": "Der Deal mit VW über 2.000.000 ist aufgrund neuer EU-Regulierungen zur Datensouveränität gefährdet.",
+    "action_items": [
+      "Head of Compliance und Lead Architect für einen Call mit VW noch heute Nachmittag organisieren",
+      "Zusage an VW vorbereiten, dass eine private Cloud Option innerhalb von 30 Tagen geliefert werden kann"
+    ]
+  }
+}
+```
 ```
 
 ## Docker
@@ -102,5 +126,5 @@ docker run -p 9090:9090 \
 ## Build
 
 ```bash
-go build
+go build ./cmd/voiceline-demo
 ```
